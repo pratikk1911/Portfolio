@@ -2,18 +2,13 @@ import React from "react";
 import { education } from "../data/portfolio";
 
 export default function EducationSection() {
-  return <section id="education" className="education-section">
-    <div className="wrap education-grid">
-      <div>
-        <p className="overline">04 / EDUCATION & RECOGNITION</p>
-        <h2>Learning is part<br/>of the <em>trajectory.</em></h2>
-        <p className="education-note">Computer engineering foundation · Product work · Continuous growth</p>
-      </div>
-      <div className="education-list">
-        {education.map((item) => <article key={item.dates}>
-          <span>{item.dates}</span>
-          <h3>{item.title}</h3>
-          <p>{item.detail}</p>
+  return <section id="education" className="education">
+    <div className="wrap education__grid">
+      <h2><span>Learning is part</span> <span>of the trajectory.</span></h2>
+      <div className="education__list">
+        {education.map(({ dates, title, detail }) => <article key={dates}>
+          <p>{dates}</p>
+          <div><h3>{title}</h3><p>{detail}</p></div>
         </article>)}
       </div>
     </div>

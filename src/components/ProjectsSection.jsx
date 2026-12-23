@@ -1,46 +1,58 @@
 import React from "react";
-import { projects } from "../data/portfolio";
-import ProjectPocket from "./ProjectPocket";
+import { Plus } from "lucide-react";
+import { academicProjects, products } from "../data/portfolio";
+import AlarmPanel from "./visuals/AlarmPanel";
+import CameraWall from "./visuals/CameraWall";
+import ConfigHub from "./visuals/ConfigHub";
+import PeopleCounter from "./visuals/PeopleCounter";
 
-function ProjectCard({ project }) {
-  return <article className="case">
-    <div className="case-index"><span>CASE</span><b>{project.mark}</b><span className="case-vertical">{project.category}</span></div>
-    <div className="case-body">
-      <div className="case-meta"><span>{project.kind}</span><span>{project.category}</span></div>
-      <h3>{project.name}</h3>
-      <p className="case-summary">{project.summary}</p>
-      <div className="case-contribution"><span>PROJECT OVERVIEW</span><p>{project.contribution}</p></div>
-      {project.details && <div className="case-details">
-        <span>FEATURES / SCOPE</span>
-        <ul>{project.details.map((detail) => <li key={detail}>{detail}</li>)}</ul>
-      </div>}
-      <div className="case-stack">{project.stack.map((item) => <span key={item}>{item}</span>)}</div>
-    </div>
-    <div className="case-symbol" aria-hidden="true">
-      <span>{project.mark}</span>
-      <div className="symbol-orbit orbit-one"/>
-      <div className="symbol-orbit orbit-two"/>
-      <i/>
-    </div>
-  </article>;
-}
+const visuals = { people: PeopleCounter, camera: CameraWall, alarm: AlarmPanel, config: ConfigHub };
 
 export default function ProjectsSection() {
-  return <section id="work" className="wrap work-section">
-    <div className="section-head">
-      <div>
-        <p className="overline">01 / CASE FILES</p>
-        <h2>Work that connects<br/><em>the whole system.</em></h2>
-      </div>
-      <div className="work-intro">
-        <div className="work-intro-copy">
-          <p className="section-intro">A mix of professional products and academic work. My professional contributions were delivered at Integrated Active Monitoring (IAM); confidential product details are kept high-level.</p>
-        </div>
-        <ProjectPocket/>
-      </div>
+  return <section id="work" className="work">
+    <div className="wrap section-head">
+      <h2><span>Work that connects</span> <span>the whole system.</span></h2>
+      <p>Four products I helped build at Integrated Active Monitoring (IAM). Confidential details are kept high-level, so the panels here are interactive illustrations with simulated data, not product screenshots.</p>
     </div>
-    <div className="case-list" aria-label="Projects presented by the portfolio robot">
-      {projects.map((project) => <ProjectCard key={project.id} project={project}/>)}
+
+    <div className="wrap cases">
+      {products.map(({ name, signal, category, summary, contribution, stack }, index) => {
+        const Visual = visuals[signal];
+        // The anchor sits outside the sticky card so links land correctly while cards are stacked.
+        return <React.Fragment key={name}>
+          <span className="case-anchor" id={signal} style={{ "--index": index }}/>
+          <article className="case" style={{ "--signal": `var(--${signal})`, "--index": index }}>
+            <div className="case__copy">
+              <p className="case__category">{category}</p>
+              <h3>{name}</h3>
+              <p className="case__summary">{summary}</p>
+              <p>{contribution}</p>
+              <p className="case__stack"><b>Built with</b> {stack.join(", ")}</p>
+            </div>
+            <Visual/>
+          </article>
+        </React.Fragment>;
+      })}
+    </div>
+
+    <div className="wrap academic">
+      <h3>Academic projects</h3>
+      <div>
+        {academicProjects.map(({ name, kind, category, summary, contribution, details, stack }) => <details key={name} name="academic">
+          <summary>
+            <span><b>{name}</b><small>{category}{kind.includes("published") && ", published 2019"}</small></span>
+            <Plus size={26} aria-hidden="true"/>
+          </summary>
+          <div className="academic__body">
+            <div>
+              <p>{summary}</p>
+              <p>{contribution}</p>
+              <p className="case__stack"><b>Built with</b> {stack.join(", ")}</p>
+            </div>
+            <ul>{details.map((detail) => <li key={detail}>{detail}</li>)}</ul>
+          </div>
+        </details>)}
+      </div>
     </div>
   </section>;
 }

@@ -1,45 +1,48 @@
-# Pratik Kulkarni — Portfolio
+# Pratik Kulkarni: portfolio
 
-A responsive React + Vite portfolio starter with a modern dark visual direction.
-
-## Requirements
-- Node.js 18 or newer
-- npm
+A one-page portfolio built with Next.js (App Router) and React. No UI or animation libraries: the motion is CSS, SVG and one canvas.
 
 ## Run locally
+
+Needs Node.js 20.9 or newer.
+
 ```bash
 npm install
 npm run dev
 ```
-Open the local URL printed by Vite.
 
 ## Production build
+
 ```bash
 npm run build
-npm run preview
+npm run start
 ```
-The production output is generated in `dist/`.
 
-## Before publishing
-Update the following in `src/main.jsx`:
-- `profile.email`: replace `YOUR_EMAIL@example.com` with your professional email.
-- `profile.linkedin`: replace the placeholder with your LinkedIn profile URL.
-- `profile.github`: replace the placeholder with your GitHub profile URL.
-- Review all project descriptions and project statuses. YourHelp and BloodConnect are deliberately labelled to avoid presenting planned work as completed/live products.
-- Review the experience summary and add exact employment dates/approved details if desired.
+Google Fonts are downloaded at build time and served from the site itself, so the build needs internet access.
 
-## Deploy to Vercel
-1. Push this project to a GitHub repository.
-2. Sign in to Vercel and import the repository.
-3. Framework preset: Vite.
-4. Build command: `npm run build`.
-5. Output directory: `dist`.
-6. Deploy.
+## Where things are
 
-## Custom domain
-After purchasing a domain, add it in Vercel → Project → Settings → Domains and follow the DNS records Vercel provides. A domain purchase is separate from free hosting.
+| What | Where |
+| --- | --- |
+| All text: projects, roles, skills, education, contact links | `src/data/portfolio.js` |
+| Colours, type and layout | `src/styles.css` (tokens at the top) |
+| The live web and web shots | `src/components/WebCanvas.jsx` |
+| The city and the scrolling spider | `src/components/Skyline.jsx`, `src/components/SpiderThread.jsx` |
+| The interactive project illustrations | `src/components/visuals/` |
+| Page metadata, social image, icon | `app/` |
+| Resume | `public/resume.pdf` |
 
-## Notes
-- This starter does not include a backend or contact form submission endpoint. The email CTA uses `mailto:`.
-- The visual code card is decorative, not a live editor.
-- The Google Fonts stylesheet requires an internet connection; system fallbacks remain available.
+The project illustrations use simulated data. They are not product screenshots.
+
+A product's `signal` in `portfolio.js` sets its colour everywhere, and picks its illustration in `ProjectsSection.jsx`. A project without a `signal` is listed under academic projects. To make a tool light up in the toolkit, use the same name in the project's `stack` and in `skillGroups`.
+
+## Deploy
+
+**Vercel:** import the repository. The production domain is picked up automatically.
+
+**Anywhere else:** set `NEXT_PUBLIC_SITE_URL` when building. Without it, the sitemap, canonical link and social image point to localhost.
+
+```bash
+docker build --build-arg NEXT_PUBLIC_SITE_URL=https://example.com -t portfolio .
+docker run -p 3000:3000 portfolio
+```

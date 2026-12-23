@@ -1,30 +1,30 @@
 import React from "react";
+import Image from "next/image";
 import { Layers3, Radio, Users } from "lucide-react";
 import { roles } from "../data/portfolio";
 
 export default function LeadershipSection() {
-  return <section id="leadership" className="leadership-section">
-    <div className="wrap leadership-grid">
-      <div>
-        <p className="overline">02 / OWNERSHIP & LEADERSHIP</p>
-        <h2>Lead by making<br/>the work <em>clear.</em></h2>
-        <p className="lead-copy">Leadership, to me, starts with understanding the system, making good technical choices and helping people move through complex work together.</p>
-        <div className="lead-tags">
-          <span><Users size={15}/> Mentor & guide</span>
-          <span><Layers3 size={15}/> Plan technical delivery</span>
-          <span><Radio size={15}/> Coordinate OEMs</span>
-        </div>
+  return <section id="leadership" className="leadership">
+    <div className="wrap leadership__grid">
+      <div className="leadership__intro">
+        <h2><span>Lead by making</span> <span>the work clear.</span></h2>
+        <p>Leadership, to me, starts with understanding the system, making good technical choices and helping people move through complex work together.</p>
+        <Image src="/images/pratik-kulkarni.jpeg" alt="Pratik Kulkarni" width={400} height={400} sizes="320px"/>
+        <ul>
+          <li><Users size={20}/> Mentor and guide</li>
+          <li><Layers3 size={20}/> Plan technical delivery</li>
+          <li><Radio size={20}/> Coordinate OEMs</li>
+        </ul>
       </div>
-      <div className="role-stack">
-        {roles.map((role, index) => <article className="role-row" key={role.title}>
-          <span className="role-number">0{index + 1}</span>
-          <div>
-            <div className="role-dates">{role.dates}</div>
-            <h3>{role.title}</h3>
-            <p>{role.work}</p>
-          </div>
-        </article>)}
-        <div className="company-note">INTEGRATED ACTIVE MONITORING PVT. LTD. <span>· PUNE, INDIA</span></div>
+      <div>
+        <p className="leadership__company">Integrated Active Monitoring Pvt. Ltd., Pune</p>
+        <ol className="roles">
+          {roles.map(({ title, dates, work }) => <li key={title}>
+            <p className="roles__dates">{dates}</p>
+            <h3>{title}</h3>
+            <p>{work}</p>
+          </li>)}
+        </ol>
       </div>
     </div>
   </section>;

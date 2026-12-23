@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import pockets from "../assets/pockets.webp?inline";
+import think from "../assets/poses/think.webp?inline";
 
 const custom = import.meta.glob("../assets/poses/*.{png,webp}", { eager: true, query: "?inline", import: "default" });
 const poseFor = (id) => Object.entries(custom).find(([path]) => path.split("/").pop().startsWith(`${id}.`))?.[1];
@@ -91,7 +91,9 @@ export default function SectionGuide() {
   }
 
   const stop = stops[section];
-  const picture = section === "home" ? pockets : poseFor(section === "work" || section === "toolkit" ? "think" : "home") ?? pockets;
+  const picture = section === "home"
+    ? "/images/pratik-avatar-portrait.png"
+    : poseFor(section === "work" || section === "toolkit" ? "think" : "home") ?? think;
   const side = section === "home" ? "home" : "right";
 
   const handleTilt = (event) => {

@@ -24,7 +24,7 @@ export const projects = [
     kind: "Professional",
     summary: "A real-time retail analytics platform for customer footfall, gender demographics and group counts.",
     contribution: "Managed major delivery across backend APIs, frontend integration and production deployment. Integrated two custom IoT devices, coordinated with OEMs, implemented MQTT data ingestion and device configuration through CMS Admin.",
-    stack: ["React", "Redux", "Python", "FastAPI", "PostgreSQL", "RabbitMQ", "MQTT", "InfluxDB", "Docker"],
+    stack: ["React", "Redux", "Python", "FastAPI", "PostgreSQL", "RabbitMQ", "MQTT", "InfluxDB", "Docker", "Device integrations", "OEM coordination", "Git", "GitHub", "Postman", "Production support", "Technical planning", "Solution design", "Team coordination", "Mentoring", "Cross-functional collaboration"],
   },
   {
     name: "NetraAI",
@@ -34,7 +34,7 @@ export const projects = [
     kind: "Professional",
     summary: "A platform for managing connected surveillance camera image feeds and monitoring workflows.",
     contribution: "Contributed camera OEM integrations, monitoring interfaces, backend APIs, reporting, ticket management and time-lapse features. Worked across frontend, backend, storage and deployment.",
-    stack: ["React", "Redux", "Python", "FastAPI", "RabbitMQ", "MongoDB", "MinIO / S3", "PostgreSQL", "Docker"],
+    stack: ["React", "Redux", "Python", "FastAPI", "RabbitMQ", "MongoDB", "MinIO / S3", "PostgreSQL", "Docker", "Camera integration", "OEM coordination", "Git", "GitHub", "Postman", "Production support", "Technical planning", "Solution design", "Team coordination", "Mentoring", "Cross-functional collaboration"],
   },
   {
     name: "SentrixAI",
@@ -44,7 +44,7 @@ export const projects = [
     kind: "Professional",
     summary: "An alert monitoring system for intrusion panels connected and configured through CMS Admin.",
     contribution: "Contributed to security event processing, real-time alert interfaces and backend services. Built alert acknowledgement and reset workflows, with SMS and email notifications to support response.",
-    stack: ["React", "Redux", "Python", "FastAPI", "WebSocket", "PostgreSQL", "RabbitMQ", "Docker"],
+    stack: ["React", "Redux", "Python", "FastAPI", "WebSocket", "PostgreSQL", "RabbitMQ", "Docker", "Intrusion panel integration", "Git", "GitHub", "Postman", "Production support", "Technical planning", "Solution design", "Team coordination", "Mentoring", "Cross-functional collaboration"],
   },
   {
     name: "CMS Admin",
@@ -54,7 +54,7 @@ export const projects = [
     kind: "Professional",
     summary: "A centralized administration portal to configure cameras, intrusion panels and people-counting devices.",
     contribution: "Developed device configuration interfaces, dashboards, reports and management workflows. The portal provides the administration layer for connected products, including panels monitored by SentrixAI.",
-    stack: ["React", "Redux", "Python", "FastAPI", "PostgreSQL", "RabbitMQ", "Docker", "MongoDB"],
+    stack: ["React", "Redux", "Python", "FastAPI", "PostgreSQL", "RabbitMQ", "Docker", "MongoDB", "Device integrations", "Git", "GitHub", "Postman", "Production support", "Technical planning", "Solution design", "Team coordination", "Mentoring", "Cross-functional collaboration"],
   },
   {
     name: "YourHelp",
@@ -112,9 +112,10 @@ export const skillGroups = [
   ["Frontend", ["React", "Redux", "JavaScript", "HTML", "CSS", "Bootstrap"]],
   ["Backend and APIs", ["Python", "FastAPI", "Node.js", "REST APIs", "PHP"]],
   ["Data and storage", ["PostgreSQL", "MySQL", "MongoDB", "InfluxDB", "MinIO / S3"]],
-  ["Messaging and integrations", ["RabbitMQ", "MQTT", "WebSocket", "Service integrations", "Device integrations", "OEM coordination"]],
+  ["Messaging and integrations", ["RabbitMQ", "MQTT", "WebSocket", "Device integrations", "Camera integration", "Intrusion panel integration", "OEM coordination"]],
   ["Delivery", ["Docker", "Git", "GitHub", "Postman", "Production support"]],
   ["Engineering leadership", ["Technical planning", "Solution design", "Team coordination", "Mentoring", "Cross-functional collaboration"]],
+  ["Machine learning and data", ["Machine Learning", "Data analysis", "Logistic Regression", "Random Forest", "Google Forms"]],
 ];
 
 export const roles = [

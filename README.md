@@ -22,15 +22,17 @@ Google Fonts are downloaded at build time and served from the site itself, so th
 
 ## Where things are
 
-| What | Where |
-| --- | --- |
-| All text: projects, roles, skills, education, contact links | `src/data/portfolio.js` |
-| Colours, type and layout | `src/styles.css` (tokens at the top) |
-| The live web and web shots | `src/components/WebCanvas.jsx` |
-| The city and the scrolling spider | `src/components/Skyline.jsx`, `src/components/SpiderThread.jsx` |
-| The interactive project illustrations | `src/components/visuals/` |
-| Page metadata, social image, icon | `app/` |
-| Resume | `public/resume.pdf` |
+| What                                                                               | Where                                  |
+| ---------------------------------------------------------------------------------- | -------------------------------------- |
+| All text: projects, roles, skills, education, award, certifications, contact links | `src/data/portfolio.js`              |
+| Colours, type and layout                                                           | `src/styles.css` (tokens at the top) |
+| The live web behind the page                                                       | `src/components/WebCanvas.jsx`       |
+| The spider you can drag to scroll                                                  | `src/components/SpiderThread.jsx`    |
+| The city                                                                           | `src/components/Skyline.jsx`         |
+| The interactive project illustrations                                              | `src/components/visuals/`            |
+| The Employee of the Year section                                                   | `src/components/AwardSection.jsx`    |
+| Page metadata, social image, icon                                                  | `app/`                               |
+| Resume (linked from the hero's "Download resume" button)                           | `public/Resume.pdf`                  |
 
 The project illustrations use simulated data. They are not product screenshots.
 

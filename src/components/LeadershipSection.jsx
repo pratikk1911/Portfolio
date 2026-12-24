@@ -9,7 +9,6 @@ export default function LeadershipSection() {
       <div className="leadership__intro">
         <h2><span>Lead by making</span> <span>the work clear.</span></h2>
         <p>Leadership, to me, starts with understanding the system, making good technical choices and helping people move through complex work together.</p>
-        <Image src="/images/pratik-kulkarni.jpeg" alt="Pratik Kulkarni" width={400} height={400} sizes="320px"/>
         <ul>
           <li><Users size={20}/> Mentor and guide</li>
           <li><Layers3 size={20}/> Plan technical delivery</li>

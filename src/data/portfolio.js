@@ -9,6 +9,7 @@ export const profile = {
 export const navigation = [
   ["Work", "#work"],
   ["Experience", "#leadership"],
+  ["Award", "#award"],
   ["Toolkit", "#toolkit"],
   ["Education", "#education"],
   ["Contact", "#contact"],
@@ -58,7 +59,7 @@ export const projects = [
   {
     name: "YourHelp",
     category: "Community support platform",
-    kind: "Academic project",
+    kind: "Final year project, 2022",
     summary: "A web-based donation and social-help platform connecting donors with NGOs, orphanages, old-age homes and other social-service organisations through a shared system.",
     contribution: "Designed around accessible community support and donor–organisation connectivity. Organisations can communicate their needs, while donors can discover causes and review donation history.",
     details: [
@@ -73,7 +74,7 @@ export const projects = [
   {
     name: "Online Blood Bank Management System",
     category: "Healthcare information system",
-    kind: "Academic project, published 2019",
+    kind: "Final year project, 2019",
     summary: "A centralized web platform concept to improve coordination between donors, blood banks, hospitals and recipients in Aurangabad.",
     contribution: "Focused on making blood availability easier to find and simplifying donor and blood bank information management. The project was also co-authored as “Online Blood Bank Information System in Aurangabad.” Vol. 8, Issue 3, pp. 75–80 · ISSN 2278-1323.",
     details: [
@@ -89,7 +90,7 @@ export const projects = [
   {
     name: "Impact of Social Media on Student",
     category: "Machine learning and educational research",
-    kind: "Academic project",
+    kind: "Academic project, 2021",
     summary: "A machine learning-based study of social media use and its relationship to students’ personal lives, behaviour and academic performance.",
     contribution: "Collected survey responses through Google Forms (274 records, 13 attributes), then explored supervised classification to identify usage patterns and predict potential effects. Examined positive outcomes such as learning and communication alongside distraction, excessive use and behavioural changes.",
     details: [
@@ -150,17 +151,13 @@ export const education = [
     title: "Diploma, Computer Engineering",
     detail: "MGM’s Polytechnic · 80.50%",
   },
-  {
-    dates: "2024 to 2025",
-    title: "Employee of the Year",
-    detail: "Integrated Active Monitoring · Recognized for performance and contribution.",
-  },
-  {
-    dates: "Languages",
-    title: "English · Hindi · Marathi",
-    detail: "Marathi: native · Hindi and English: full professional proficiency.",
-  },
 ];
+
+export const award = {
+  year: "2024–2025",
+  company: "Integrated Active Monitoring Pvt. Ltd., Pune",
+  detail: "Recognized for professional contributions, performance and commitment to organizational objectives.",
+};
 
 export const certifications = [
   "Front-end Web Development with React",

@@ -8,6 +8,7 @@ import { useActiveSection } from "../hooks/useActiveSection";
 const stops = {
   work: ["Selected work", "These are the real systems I helped build across IoT, APIs and product delivery."],
   leadership: ["Experience", "From responsive UI work to owning full-stack delivery and helping teams move together."],
+  award: ["Employee of the Year", "Recognized by Integrated Active Monitoring for performance and contribution."],
   toolkit: ["Toolkit", "The right tools, from interface to infrastructure, selected for the product problem."],
   education: ["Learning", "An engineering foundation that continues to grow through real product work."],
 };

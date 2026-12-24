@@ -40,7 +40,7 @@ export default function ProjectsSection() {
       <div>
         {academicProjects.map(({ name, kind, category, summary, contribution, details, stack }) => <details key={name} name="academic">
           <summary>
-            <span><b>{name}</b><small>{category}{kind.includes("published") && ", published 2019"}</small></span>
+            <span><b>{name}</b><small>{category}, {kind}</small></span>
             <Plus size={26} aria-hidden="true"/>
           </summary>
           <div className="academic__body">
